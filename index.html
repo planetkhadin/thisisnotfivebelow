@@ -1,369 +1,596 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
+<title>This Is Not Five Below</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
 
-    <title>This Is Not Five Below</title>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
 
-    <!-- CONNECTS THIS HTML FILE TO YOUR CSS FILE -->
-    <link rel="stylesheet" href="style.css">
+body {
+font-family: Arial, Helvetica, sans-serif;
+background: #ffffff;
+color: #222;
+}
 
+.top-strip {
+background: #f4f4f4;
+color: #555;
+font-size: 12px;
+text-align: center;
+padding: 9px 15px;
+border-bottom: 1px solid #e5e5e5;
+}
+
+header {
+background: white;
+border-bottom: 1px solid #e5e5e5;
+position: sticky;
+top: 0;
+z-index: 20;
+}
+
+.header-inner {
+width: min(1200px, 94%);
+margin: auto;
+min-height: 76px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+}
+
+.logo {
+text-decoration: none;
+font-size: 30px;
+font-weight: 900;
+letter-spacing: -2px;
+color: #1675d1;
+line-height: 0.9;
+}
+
+.logo span {
+display: block;
+font-size: 11px;
+letter-spacing: 3px;
+color: #222;
+margin-top: 7px;
+font-weight: 700;
+}
+
+nav {
+display: flex;
+gap: 28px;
+align-items: center;
+}
+
+nav a {
+text-decoration: none;
+color: #222;
+font-weight: 700;
+font-size: 14px;
+}
+
+nav a:hover {
+color: #1675d1;
+}
+
+.hero {
+background: #21a9e8;
+min-height: 360px;
+display: flex;
+align-items: center;
+}
+
+.hero-inner {
+width: min(1200px, 94%);
+margin: auto;
+padding: 55px 0;
+}
+
+.hero-small {
+font-size: 18px;
+font-weight: 800;
+color: white;
+margin-bottom: 5px;
+}
+
+.hero h1 {
+color: white;
+font-size: clamp(48px, 8vw, 92px);
+line-height: .88;
+letter-spacing: -5px;
+max-width: 750px;
+text-transform: uppercase;
+}
+
+.hero p {
+color: white;
+font-size: 19px;
+margin-top: 24px;
+font-weight: 600;
+}
+
+.category-bar {
+background: #fff;
+border-bottom: 1px solid #ddd;
+}
+
+.categories {
+width: min(1200px, 94%);
+margin: auto;
+padding: 17px 0;
+display: flex;
+justify-content: center;
+gap: 38px;
+flex-wrap: wrap;
+}
+
+.categories a {
+text-decoration: none;
+color: #222;
+font-weight: 700;
+font-size: 13px;
+}
+
+.shop {
+width: min(1200px, 94%);
+margin: auto;
+padding: 55px 0 80px;
+}
+
+.section-heading {
+text-align: center;
+margin-bottom: 38px;
+}
+
+.section-heading h2 {
+font-size: clamp(31px, 5vw, 48px);
+letter-spacing: -2px;
+}
+
+.section-heading p {
+color: #777;
+margin-top: 8px;
+font-size: 14px;
+}
+
+.product-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+align-items: start;
+}
+
+.product-card {
+border: 1px solid #e2e2e2;
+border-radius: 6px;
+overflow: hidden;
+background: white;
+transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.product-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 30px rgba(0, 0, 0, .10);
+}
+
+.product-image-wrap {
+background: #f6f6f6;
+aspect-ratio: 1 / 1;
+overflow: hidden;
+position: relative;
+}
+
+.product-image {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.badge {
+position: absolute;
+top: 13px;
+left: 13px;
+background: #ffd527;
+color: #111;
+font-size: 11px;
+font-weight: 900;
+padding: 7px 10px;
+border-radius: 3px;
+letter-spacing: .4px;
+}
+
+.badge.free {
+background: #24b34b;
+color: white;
+}
+
+.badge.collector {
+background: #8258e8;
+color: white;
+}
+
+.product-info {
+padding: 21px;
+}
+
+.product-number {
+color: #777;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1.4px;
+margin-bottom: 7px;
+text-transform: uppercase;
+}
+
+.product-title {
+font-size: 22px;
+font-weight: 800;
+line-height: 1.1;
+margin-bottom: 8px;
+}
+
+.artist {
+font-size: 13px;
+color: #666;
+min-height: 34px;
+line-height: 1.4;
+}
+
+.price {
+font-size: 25px;
+font-weight: 900;
+margin: 17px 0;
+}
+
+.product-description {
+color: #666;
+font-size: 13px;
+line-height: 1.55;
+min-height: 61px;
+margin-bottom: 18px;
+}
+
+.free-download {
+width: 100%;
+min-height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+background: #1675d1;
+color: white;
+font-weight: 900;
+border-radius: 4px;
+font-size: 14px;
+transition: background .15s ease;
+}
+
+.free-download:hover {
+background: #0e5fae;
+}
+
+stripe-buy-button {
+display: block;
+width: 100%;
+}
+
+.james-message {
+margin-top: 55px;
+background: #f5f5f5;
+border-radius: 8px;
+padding: 40px 25px;
+text-align: center;
+}
+
+.james-message h3 {
+font-size: clamp(28px, 5vw, 46px);
+margin-bottom: 10px;
+letter-spacing: -2px;
+}
+
+.james-message strong {
+color: #1675d1;
+}
+
+.james-message p {
+color: #666;
+max-width: 680px;
+margin: auto;
+line-height: 1.6;
+}
+
+footer {
+background: #111;
+color: white;
+padding: 45px 20px;
+text-align: center;
+}
+
+footer strong {
+font-size: 19px;
+display: block;
+margin-bottom: 9px;
+}
+
+footer span {
+color: #aaa;
+font-size: 12px;
+}
+
+@media (max-width: 850px) {
+nav {
+display: none;
+}
+
+.product-grid {
+grid-template-columns: 1fr;
+max-width: 520px;
+margin: auto;
+}
+
+.hero {
+min-height: 315px;
+}
+
+.hero h1 {
+letter-spacing: -3px;
+}
+
+.categories {
+gap: 20px;
+}
+}
+</style>
 </head>
-
 
 <body>
 
+<div class="top-strip">
+definitely not five below. please stop asking.
+</div>
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
+<header>
+<div class="header-inner">
 
-    <header class="header">
+<a href="#" class="logo">
+five belw
+<span>THE O WAS ALREADY TAKEN</span>
+</a>
 
-        <!-- FIVE BEL_W IMAGE - LEFT SIDE -->
+<nav>
+<a href="#shop">Shop</a>
+<a href="#music">Music</a>
+<a href="#archive">Archive</a>
+<a href="#about">About</a>
+</nav>
 
-        <img
-            src="IMAGES/MAIN-LOGO-WHTBL.PNG"
-            alt="Five Bel_w"
-            class="header-logo"
-        >
+</div>
+</header>
 
+<section class="hero">
+<div class="hero-inner">
 
-        <!-- NAVIGATION - RIGHT SIDE -->
+<div class="hero-small">HI,</div>
 
-        <nav>
+<h1>
+THIS IS<br>
+NOT FIVE<br>
+BELOW
+</h1>
 
-            <a href="#shop">
-                Shop
-            </a>
+<p>Your products. Your style. Our missing O.</p>
 
-            <a href="#categories">
-                Categories
-            </a>
+</div>
+</section>
 
-            <a href="#about">
-                About
-            </a>
+<div class="category-bar">
+<div class="categories">
 
-        </nav>
+<a href="#shop">New & Now</a>
+<a href="#shop">Under $5</a>
+<a href="#music">Music</a>
+<a href="#archive">Time Capsules</a>
+<a href="#shop">Things We Found</a>
 
-    </header>
+</div>
+</div>
 
+<main class="shop" id="shop">
 
+<div class="section-heading">
+<h2>Shop whatever this is</h2>
+<p>Prices suspiciously lower than five dollars.</p>
+</div>
 
-    <!-- =====================================================
-         HERO SECTION
-    ====================================================== -->
+<div class="product-grid">
 
-    <section class="hero">
+<!-- PRODUCT 001 -->
+<article class="product-card">
 
-        <div class="hero-content">
+<div class="product-image-wrap">
 
+<img
+src="IMAGES/everything-aint-enough.jpg"
+alt="Everything Ain't Enough"
+class="product-image"
+>
 
-            <p class="hi">
-                HI,
-            </p>
+<div class="badge">PRODUCT 001</div>
 
+</div>
 
-            <h1>
-                THIS IS<br>
-                NOT FIVE<br>
-                BELOW
-            </h1>
+<div class="product-info">
 
+<div class="product-number">
+PRODUCT 001
+</div>
 
-            <p class="hero-subtitle">
-                Your products. Your style.
-            </p>
+<h3 class="product-title">
+Everything Ain't Enough
+</h3>
 
+<div class="artist">
+Planet Khadin feat. Steady Mobster
+</div>
 
-            <a
-                href="#shop"
-                class="button"
-            >
-                SHOP NOW
-            </a>
+<div class="price">
+$0.99
+</div>
 
+<p class="product-description">
+The first product from the Not Five Belw digital shelf.
+</p>
 
-        </div>
+<stripe-buy-button
+buy-button-id="buy_btn_1UDRvTFVr8PT36JcGsBZXcgO"
+publishable-key="pk_live_51UBlOCFVr8PT36Jcrgm0CkT61V5esv9NSbdGXED0nPQoI9Hc21sNUCID1Qp1AR5soNdCb5qiS94Nd2jgwiGaieSx00SQWnKV9Z">
+</stripe-buy-button>
 
-    </section>
+</div>
 
+</article>
 
 
-    <!-- =====================================================
-         CATEGORIES
-    ====================================================== -->
+<!-- LEKHADIN JAMES FREE -->
+<article class="product-card" id="music">
 
-    <section
-        id="categories"
-        class="section"
-    >
+<div class="product-image-wrap">
 
+<img
+src="IMAGES/lekhadin-james-free.jpg"
+alt="LeKhadin James Free Edition"
+class="product-image"
+>
 
-        <p class="small-title">
-            EXPLORE
-        </p>
+<div class="badge free">
+FREE
+</div>
 
+</div>
 
-        <h2>
-            SHOP BY CATEGORY
-        </h2>
+<div class="product-info">
 
+<div class="product-number">
+LEKHADIN JAMES
+</div>
 
-        <div class="category-grid">
+<h3 class="product-title">
+LeKhadin James
+</h3>
 
+<div class="artist">
+That Time I Worked at the Smoke Shop
+</div>
 
-            <!-- CATEGORY 1 -->
+<div class="price">
+$0
+</div>
 
-            <div class="category">
+<p class="product-description">
+The music is free. Always.
+</p>
 
-                <div class="placeholder">
-                    YOUR IMAGE
-                </div>
+<a
+class="free-download"
+href="https://pub-62b1ef8fce314fc5a65bd47eef58bfc5.r2.dev/LeKhadin_James_FREE.zip">
+FREE DOWNLOAD
+</a>
 
-                <h3>
-                    Category 1
-                </h3>
+</div>
 
-            </div>
+</article>
 
 
-            <!-- CATEGORY 2 -->
+<!-- LEKHADIN JAMES P2P -->
+<article class="product-card" id="archive">
 
-            <div class="category">
+<div class="product-image-wrap">
 
-                <div class="placeholder">
-                    YOUR IMAGE
-                </div>
+<img
+src="IMAGES/lekhadin-james-p2p.jpg"
+alt="LeKhadin James Proud to Pay Edition 0047"
+class="product-image"
+>
 
-                <h3>
-                    Category 2
-                </h3>
+<div class="badge collector">
+#0047
+</div>
 
-            </div>
+</div>
 
+<div class="product-info">
 
-            <!-- CATEGORY 3 -->
+<div class="product-number">
+PROUD TO PAY EDITION #0047
+</div>
 
-            <div class="category">
+<h3 class="product-title">
+LeKhadin James
+</h3>
 
-                <div class="placeholder">
-                    YOUR IMAGE
-                </div>
+<div class="artist">
+Proud to Pay Collector Edition
+</div>
 
-                <h3>
-                    Category 3
-                </h3>
+<div class="price">
+$1.99
+</div>
 
-            </div>
+<p class="product-description">
+Includes the complete project, Proud to Pay artwork,
+8-page archive booklet, and surviving Drake n Josh video.
+</p>
 
+<stripe-buy-button
+buy-button-id="buy_btn_1UDRlbFVr8PT36Jcf3s8RH3g"
+publishable-key="pk_live_51UBlOCFVr8PT36Jcrgm0CkT61V5esv9NSbdGXED0nPQoI9Hc21sNUCID1Qp1AR5soNdCb5qiS94Nd2jgwiGaieSx00SQWnKV9Z">
+</stripe-buy-button>
 
-            <!-- CATEGORY 4 -->
+</div>
 
-            <div class="category">
+</article>
 
-                <div class="placeholder">
-                    YOUR IMAGE
-                </div>
+</div>
 
-                <h3>
-                    Category 4
-                </h3>
 
-            </div>
+<section class="james-message" id="about">
 
+<h3>
+THE MUSIC IS <strong>FREE. ALWAYS.</strong>
+</h3>
 
-        </div>
+<p>
+Proud to Pay is for the people who want the archive,
+the artifacts, and the collector experience.
+</p>
 
-    </section>
+</section>
 
+</main>
 
 
-    <!-- =====================================================
-         PRODUCTS
-    ====================================================== -->
+<footer>
 
-    <section
-        id="shop"
-        class="products"
-    >
+<strong>
+THIS IS NOT FIVE BELOW
+</strong>
 
+<span>
+© 2026 This Is Not Five Below
+</span>
 
-        <div class="section">
-
-
-            <p class="small-title">
-                SHOP
-            </p>
-
-
-            <h2>
-                OUR PRODUCTS
-            </h2>
-
-
-            <div class="product-grid">
-
-
-                <!-- PRODUCT 1 -->
-
-                <div class="product">
-
-                    <div class="product-image">
-                        YOUR PRODUCT IMAGE
-                    </div>
-
-                    <h3>
-                        Your Product Name
-                    </h3>
-
-                    <p>
-                        Your product description goes here.
-                    </p>
-
-                    <strong>
-                        $00.00
-                    </strong>
-
-                </div>
-
-
-
-                <!-- PRODUCT 2 -->
-
-                <div class="product">
-
-                    <div class="product-image">
-                        YOUR PRODUCT IMAGE
-                    </div>
-
-                    <h3>
-                        Your Product Name
-                    </h3>
-
-                    <p>
-                        Your product description goes here.
-                    </p>
-
-                    <strong>
-                        $00.00
-                    </strong>
-
-                </div>
-
-
-
-                <!-- PRODUCT 3 -->
-
-                <div class="product">
-
-                    <div class="product-image">
-                        YOUR PRODUCT IMAGE
-                    </div>
-
-                    <h3>
-                        Your Product Name
-                    </h3>
-
-                    <p>
-                        Your product description goes here.
-                    </p>
-
-                    <strong>
-                        $00.00
-                    </strong>
-
-                </div>
-
-
-
-                <!-- PRODUCT 4 -->
-
-                <div class="product">
-
-                    <div class="product-image">
-                        YOUR PRODUCT IMAGE
-                    </div>
-
-                    <h3>
-                        Your Product Name
-                    </h3>
-
-                    <p>
-                        Your product description goes here.
-                    </p>
-
-                    <strong>
-                        $00.00
-                    </strong>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =====================================================
-         ABOUT
-    ====================================================== -->
-
-    <section
-        id="about"
-        class="about"
-    >
-
-
-        <p class="small-title">
-            ABOUT THIS IS NOT FIVE BELOW
-        </p>
-
-
-        <h2>
-            YOUR BRAND.<br>
-            YOUR STYLE.
-        </h2>
-
-
-        <p>
-            Add your own description about your business here.
-        </p>
-
-
-    </section>
-
-
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer>
-
-        <strong>
-            THIS IS NOT FIVE BELOW
-        </strong>
-
-
-        <span>
-            © 2026 This Is Not Five Below
-        </span>
-
-    </footer>
-
+</footer>
 
 </body>
-
 </html>
